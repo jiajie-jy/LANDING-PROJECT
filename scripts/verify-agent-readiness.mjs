@@ -131,6 +131,8 @@ await check(
       /Base URL: https:\/\/proyectolanding-coral\.vercel\.app\//
     )
     assert.match(body, /^## Product/m)
+    assert.match(body, /^## When to use FitManager/m)
+    assert.match(body, /independent personal trainer needs one place/i)
     assert.match(body, /^## Machine-readable resources/m)
     assert.match(body, /\[FitManager homepage\]\(https:\/\//)
   }
@@ -157,6 +159,9 @@ await check(
     assert.ok(
       robots.includes("https://proyectolanding-coral.vercel.app/sitemap.xml")
     )
+    for (const path of ["about", "contact", "privacy"]) {
+      assert.ok(sitemap.includes(`https://proyectolanding-coral.vercel.app/${path}`), `Sitemap is missing /${path}`)
+    }
   }
 )
 
@@ -175,6 +180,38 @@ await check("Homepage includes valid SoftwareApplication JSON-LD", async () => {
   assert.equal(jsonLd.name, "FitManager")
   assert.equal(jsonLd.url, "https://proyectolanding-coral.vercel.app")
   assert.ok(Array.isArray(jsonLd.featureList) && jsonLd.featureList.length >= 3)
+  assert.ok(jsonLd.keywords.includes("rutinas de entrenamiento"))
+  assert.ok(jsonLd.knowsAbout.includes("Planificación de rutinas de entrenamiento"))
+})
+
+await check("Trust pages are public, substantive, and have page metadata", async () => {
+  for (const [path, title] of [["about", "Sobre FitManager"], ["contact", "Contacto | FitManager"], ["privacy", "Privacidad | FitManager"]]) {
+    const response = await fetch(`${origin}/${path}`, { headers: { Accept: "text/html" } })
+    const body = await response.text()
+    assert.equal(response.status, 200, `/${path} should return HTTP 200`)
+    assert.match(response.headers.get("content-type") ?? "", /^text\/html/i)
+    assert.match(body, /<h1\b/i)
+    assert.ok(body.includes(`<title>${title}</title>`), `/${path} title should be ${title}`)
+    assert.ok(body.includes(`href="https://proyectolanding-coral.vercel.app/${path}"`), `/${path} canonical is missing`)
+    const text = body.replace(/<script\b[^>]*>[\s\S]*?<\/script>/gi, "").replace(/<[^>]+>/g, " ").replace(/\s+/g, " ")
+    assert.ok(text.length > 500, `/${path} should include >500 characters of raw content; got ${text.length}`)
+  }
+})
+
+await check("Homepage declares Open Graph image metadata and serves its PNG", async () => {
+  const homepage = await fetch(origin, { headers: { Accept: "text/html" } })
+  const html = await homepage.text()
+  const imageMatch = html.match(/<meta property="og:image" content="([^"]+)"/i)
+  assert.ok(imageMatch, "Homepage must expose og:image")
+  const imageUrl = new URL(imageMatch[1], origin)
+  imageUrl.host = new URL(origin).host
+  imageUrl.protocol = new URL(origin).protocol
+  const image = await fetch(imageUrl)
+  assert.equal(image.status, 200)
+  assert.match(image.headers.get("content-type") ?? "", /^image\/png/i)
+  const imageBytes = new Uint8Array(await image.arrayBuffer())
+  assert.ok(imageBytes.length > 1000, `OG image should exceed 1 KB; got ${imageBytes.length}`)
+  assert.deepEqual([...imageBytes.slice(0, 8)], [137, 80, 78, 71, 13, 10, 26, 10])
 })
 
 await check(

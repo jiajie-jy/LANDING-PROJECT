@@ -2,6 +2,7 @@
 
 import { useRef, useState } from "react"
 import { ArrowUpRight, Dumbbell, Menu, X } from "lucide-react"
+import Link from "next/link"
 
 const links = [
   ["Inicio", "#inicio"],
@@ -11,10 +12,10 @@ const links = [
   ["Contacto", "#contacto"],
 ]
 
-export function Brand({ light = false }: { light?: boolean }) {
+export function Brand({ light = false, href = "#inicio" }: { light?: boolean; href?: string }) {
   return (
-    <a
-      href="#inicio"
+    <Link
+      href={href}
       className={`brand ${light ? "brand-light" : ""}`}
       aria-label="FitManager, inicio"
     >
@@ -24,7 +25,7 @@ export function Brand({ light = false }: { light?: boolean }) {
       <span>
         fit<span className="brand-accent">manager</span>
       </span>
-    </a>
+    </Link>
   )
 }
 

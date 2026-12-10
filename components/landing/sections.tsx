@@ -28,7 +28,7 @@ const features = [
   {
     id: "02",
     icon: ClipboardList,
-    name: "Rutinas con sentido",
+    name: "Rutinas de entrenamiento",
     text: "Crea y organiza ejercicios. Asigna cada rutina y consulta fácilmente qué tiene cada cliente.",
     tag: "RUTINAS DE ENTRENAMIENTO",
     visual: "routine",

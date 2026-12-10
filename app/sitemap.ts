@@ -7,5 +7,9 @@ export default function sitemap(): MetadataRoute.Sitemap {
       url: `${SITE_URL}/`,
       priority: 1,
     },
+    ...["about", "contact", "privacy"].map((path) => ({
+      url: `${SITE_URL}/${path}`,
+      priority: 0.5,
+    })),
   ]
 }

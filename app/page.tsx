@@ -21,6 +21,16 @@ const softwareApplication = {
   url: SITE_URL,
   applicationCategory: "BusinessApplication",
   operatingSystem: "Web browser",
+  keywords: [
+    "software para entrenadores personales",
+    "rutinas de entrenamiento",
+    "gestión de clientes de entrenamiento personal",
+  ],
+  knowsAbout: [
+    "Gestión de clientes para entrenadores personales",
+    "Planificación de rutinas de entrenamiento",
+    "Organización de sesiones de entrenamiento personal",
+  ],
   featureList: [
     "Gestión de clientes para entrenadores personales",
     "Creación y asignación de rutinas de entrenamiento",

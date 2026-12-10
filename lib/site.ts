@@ -25,6 +25,9 @@ La web pública presenta el proyecto y sus funcionalidades previstas para el MVP
 ## Recursos
 
 - [Página principal](${SITE_URL}/): presentación de FitManager y sus tres áreas principales.
+- [Sobre FitManager](${SITE_URL}/about): propósito, alcance y estado del proyecto.
+- [Contacto](${SITE_URL}/contact): vías de contacto y consultas sobre el proyecto.
+- [Privacidad](${SITE_URL}/privacy): información sobre el sitio público y los datos técnicos.
 - [LLM index](${SITE_URL}/llms.txt): resumen en Markdown del proyecto.
 - [Sitemap](${SITE_URL}/sitemap.xml): URLs públicas indexables.
 - [Robots](${SITE_URL}/robots.txt): directivas públicas para rastreadores.

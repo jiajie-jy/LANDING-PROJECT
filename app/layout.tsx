@@ -10,7 +10,7 @@ const inter = Inter({ subsets: ["latin"], variable: "--font-sans" })
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
-  title: "FitManager: software de gestión para entrenadores personales",
+  title: "FitManager: rutinas de entrenamiento y gestión para entrenadores personales",
   description: SITE_DESCRIPTION,
   keywords: [
     "FitManager",
@@ -28,7 +28,7 @@ export const metadata: Metadata = {
     locale: "es_ES",
     url: SITE_URL,
     siteName: SITE_NAME,
-    title: "FitManager: software de gestión para entrenadores personales",
+    title: "FitManager: rutinas de entrenamiento y gestión para entrenadores personales",
     description: SITE_DESCRIPTION,
   },
 }
