@@ -1,15 +1,36 @@
 import { Inter } from "next/font/google"
+import type { Metadata } from "next"
 
 import "./globals.css"
 import { ThemeProvider } from "@/components/theme-provider"
 import { cn } from "@/lib/utils"
+import { SITE_DESCRIPTION, SITE_NAME, SITE_URL } from "@/lib/site"
 
 const inter = Inter({ subsets: ["latin"], variable: "--font-sans" })
 
-export const metadata = {
-  title: "FitManager — Tu trabajo de entrenador, en su mejor forma",
-  description:
-    "Organiza clientes, rutinas y sesiones desde un mismo espacio. FitManager, pensado para entrenadores personales independientes.",
+export const metadata: Metadata = {
+  metadataBase: new URL(SITE_URL),
+  title: "FitManager: software de gestión para entrenadores personales",
+  description: SITE_DESCRIPTION,
+  keywords: [
+    "FitManager",
+    "software de gestión para entrenadores personales",
+    "gestión de clientes para entrenadores",
+    "rutinas de entrenamiento",
+    "calendario de sesiones personales",
+  ],
+  alternates: {
+    canonical: "/",
+    types: { "text/markdown": "/" },
+  },
+  openGraph: {
+    type: "website",
+    locale: "es_ES",
+    url: SITE_URL,
+    siteName: SITE_NAME,
+    title: "FitManager: software de gestión para entrenadores personales",
+    description: SITE_DESCRIPTION,
+  },
 }
 
 export default function RootLayout({

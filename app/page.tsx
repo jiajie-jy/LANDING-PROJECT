@@ -10,6 +10,23 @@ import {
   ProductSection,
 } from "@/components/landing/sections"
 import { RevealOnScroll } from "@/components/landing/reveal-on-scroll"
+import { SITE_DESCRIPTION, SITE_NAME, SITE_URL } from "@/lib/site"
+
+const softwareApplication = {
+  "@context": "https://schema.org",
+  "@type": "SoftwareApplication",
+  "@id": `${SITE_URL}/#software`,
+  name: SITE_NAME,
+  description: SITE_DESCRIPTION,
+  url: SITE_URL,
+  applicationCategory: "BusinessApplication",
+  operatingSystem: "Web browser",
+  featureList: [
+    "Gestión de clientes para entrenadores personales",
+    "Creación y asignación de rutinas de entrenamiento",
+    "Calendario y seguimiento de sesiones",
+  ],
+}
 
 export default function Page() {
   return (
@@ -19,6 +36,15 @@ export default function Page() {
       </a>
       <Navbar />
       <main id="contenido" tabIndex={-1}>
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{
+            __html: JSON.stringify(softwareApplication).replace(
+              /</g,
+              "\\u003c"
+            ),
+          }}
+        />
         <RevealOnScroll>
           <Hero />
         </RevealOnScroll>

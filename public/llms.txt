@@ -1,0 +1,16 @@
+# FitManager
+
+> FitManager is a software project in development for independent personal trainers. It brings client records, workout routines, and training sessions into one workspace.
+
+Base URL: https://proyectolanding-coral.vercel.app/
+
+FitManager's public website describes the product and its planned MVP. Dashboard figures and client names shown on the site are illustrative. No account registration, backend, database, or live client-management features are connected.
+
+## Product
+
+- [FitManager homepage](https://proyectolanding-coral.vercel.app/): product overview, MVP features, and illustrative dashboard. Request this URL with `Accept: text/markdown` for the Markdown representation.
+
+## Machine-readable resources
+
+- [XML sitemap](https://proyectolanding-coral.vercel.app/sitemap.xml): public indexable URLs.
+- [Robots file](https://proyectolanding-coral.vercel.app/robots.txt): crawler access policy.

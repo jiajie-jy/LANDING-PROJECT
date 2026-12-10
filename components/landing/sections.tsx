@@ -48,10 +48,11 @@ export function Hero() {
     <section className="hero section-wrap" id="inicio" tabIndex={-1}>
       <div className="hero-copy">
         <div className="hero-kicker">
-          <span className="kicker-dot" /> TU ESPACIO DE TRABAJO, EN FORMA
+          <span className="kicker-dot" /> SOFTWARE DE GESTIÓN PARA ENTRENADORES
+          PERSONALES
         </div>
         <h1>
-          Tu trabajo de entrenador, <span>en su mejor forma.</span>
+          Software de gestión <span>para entrenadores personales.</span>
         </h1>
         <p className="hero-description">
           Clientes, rutinas y sesiones. Todo en un mismo lugar para que puedas

@@ -102,9 +102,9 @@ export function DashboardPreview({ large = false }: { large?: boolean }) {
           <div className="dash-greeting">
             <div>
               <span className="eyebrow">LUNES, 12 DE MAYO DE 2025</span>
-              <h3>
+              <p className="dash-greeting-title">
                 Buenos días, Alex <span>✦</span>
-              </h3>
+              </p>
               <p>Esto es lo que pasa hoy en tu espacio.</p>
             </div>
             <span className="dash-add">
