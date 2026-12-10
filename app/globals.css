@@ -37,7 +37,7 @@
   --secondary: #eef4f0;
   --secondary-foreground: #244337;
   --muted: #f3f6f3;
-  --muted-foreground: #738078;
+  --muted-foreground: #626e66;
   --accent: #e7f2eb;
   --accent-foreground: #17684d;
   --border: #e7ece8;
@@ -49,7 +49,7 @@
   --forest-dark: #124e3b;
   --mint: #e7f2eb;
   --paper: #fbfcfa;
-  --muted-text: #6f7d75;
+  --muted-text: #626e66;
   --line: #e7ece8;
   --orange: #e78d62;
 }
@@ -291,7 +291,7 @@ h2:focus-visible {
 .hero-description {
   max-width: 440px;
   margin: 22px 0 0;
-  color: #728078;
+  color: #626e66;
   font-size: 15px;
   line-height: 1.8;
 }
@@ -356,7 +356,7 @@ h2:focus-visible {
 }
 .hero-proof p {
   margin: 0;
-  color: #859088;
+  color: #626e66;
   font-size: 10px;
   line-height: 1.6;
 }
@@ -2050,7 +2050,7 @@ h2:focus-visible {
 }
 .footer-main > p {
   margin: 0;
-  color: #839087;
+  color: #626e66;
   font-size: 10px;
   line-height: 1.7;
 }
@@ -2061,7 +2061,7 @@ h2:focus-visible {
 }
 .footer-links a,
 .footer-top {
-  color: #748078;
+  color: #626e66;
   font-size: 9px;
   transition: color 0.2s;
 }
@@ -2081,7 +2081,7 @@ h2:focus-visible {
   align-items: center;
   justify-content: space-between;
   border-top: 1px solid #eef1ee;
-  color: #98a29b;
+  color: #626e66;
   font-size: 8px;
 }
 .footer-bottom > span:last-child {
