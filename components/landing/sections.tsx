@@ -14,6 +14,7 @@ import {
   WandSparkles,
 } from "lucide-react"
 import { DashboardPreview } from "@/components/landing/dashboard-preview"
+import { SectionPicker } from "@/components/landing/section-picker"
 
 const features = [
   {
@@ -44,7 +45,7 @@ const features = [
 
 export function Hero() {
   return (
-    <section className="hero section-wrap" id="inicio">
+    <section className="hero section-wrap" id="inicio" tabIndex={-1}>
       <div className="hero-copy">
         <div className="hero-kicker">
           <span className="kicker-dot" /> TU ESPACIO DE TRABAJO, EN FORMA
@@ -101,14 +102,7 @@ export function Hero() {
         </div>
         <DashboardPreview />
       </div>
-      <a
-        href="#problema"
-        className="hero-scroll"
-        aria-label="Desplazarse a la siguiente sección"
-      >
-        <span>DESLIZA PARA DESCUBRIR</span>
-        <ArrowDown size={14} />
-      </a>
+      <SectionPicker />
     </section>
   )
 }
@@ -119,7 +113,11 @@ function ActivityMini() {
 
 export function ProblemSection() {
   return (
-    <section className="problem-section section-pad" id="problema">
+    <section
+      className="problem-section section-pad"
+      id="problema"
+      tabIndex={-1}
+    >
       <div className="section-wrap problem-grid">
         <div className="problem-heading">
           <span className="eyebrow">EL DÍA A DÍA DEL ENTRENADOR</span>
@@ -194,7 +192,11 @@ export function ProblemSection() {
 
 export function FeaturesSection() {
   return (
-    <section className="features-section section-pad" id="funcionalidades">
+    <section
+      className="features-section section-pad"
+      id="funcionalidades"
+      tabIndex={-1}
+    >
       <div className="section-wrap">
         <div className="section-heading centered">
           <span className="eyebrow">HECHO PARA TU FORMA DE TRABAJAR</span>
@@ -315,7 +317,11 @@ export function FeaturesSection() {
 
 export function ProductSection() {
   return (
-    <section className="product-section section-pad" id="producto">
+    <section
+      className="product-section section-pad"
+      id="producto"
+      tabIndex={-1}
+    >
       <div className="section-wrap">
         <div className="product-heading">
           <div>
@@ -365,7 +371,11 @@ export function BenefitsSection() {
     ],
   ]
   return (
-    <section className="benefits-section section-pad" id="ventajas">
+    <section
+      className="benefits-section section-pad"
+      id="ventajas"
+      tabIndex={-1}
+    >
       <div className="section-wrap benefits-grid">
         <div className="benefits-copy">
           <span className="eyebrow">MÁS CLARIDAD EN TU DÍA</span>
@@ -429,7 +439,11 @@ export function HowItWorks() {
     ],
   ]
   return (
-    <section className="steps-section section-pad" id="como-funciona">
+    <section
+      className="steps-section section-pad"
+      id="como-funciona"
+      tabIndex={-1}
+    >
       <div className="section-wrap">
         <div className="section-heading centered">
           <span className="eyebrow">SENCILLO DESDE EL PRIMER DÍA</span>
@@ -459,7 +473,7 @@ export function HowItWorks() {
 
 export function FinalCTA() {
   return (
-    <section className="cta-section section-wrap" id="contacto">
+    <section className="cta-section section-wrap" id="contacto" tabIndex={-1}>
       <div className="cta-orb orb-a" />
       <div className="cta-orb orb-b" />
       <div className="cta-content">
@@ -522,7 +536,10 @@ export function Footer() {
         </a>
       </div>
       <div className="section-wrap footer-bottom">
-        <span>© {new Date().getFullYear()} FitManager. Hecho para quienes entrenan personas.</span>
+        <span>
+          © {new Date().getFullYear()} FitManager. Hecho para quienes entrenan
+          personas.
+        </span>
         <span>
           <i /> Un proyecto en desarrollo
         </span>

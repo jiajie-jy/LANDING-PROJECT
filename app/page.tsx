@@ -14,8 +14,11 @@ import { RevealOnScroll } from "@/components/landing/reveal-on-scroll"
 export default function Page() {
   return (
     <>
+      <a className="skip-link" href="#contenido">
+        Saltar al contenido principal
+      </a>
       <Navbar />
-      <main>
+      <main id="contenido" tabIndex={-1}>
         <RevealOnScroll>
           <Hero />
         </RevealOnScroll>

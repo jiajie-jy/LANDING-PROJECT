@@ -39,8 +39,12 @@ export function DashboardPreview({ large = false }: { large?: boolean }) {
   return (
     <div
       className={`dashboard-frame ${large ? "dashboard-large" : ""}`}
-      aria-label="Vista de demostración del panel FitManager"
-      role="group"
+      aria-label={
+        large
+          ? "Vista ilustrativa de FitManager: 24 clientes, 18 rutinas activas, 16 sesiones semanales y actividad reciente. Datos ficticios."
+          : "Vista ilustrativa del panel FitManager con clientes, rutinas y próximas sesiones. Datos ficticios."
+      }
+      role="img"
     >
       <aside className="dash-sidebar">
         <div className="dash-brand">
@@ -103,14 +107,9 @@ export function DashboardPreview({ large = false }: { large?: boolean }) {
               </h3>
               <p>Esto es lo que pasa hoy en tu espacio.</p>
             </div>
-            <button
-              type="button"
-              className="dash-add"
-              tabIndex={-1}
-              aria-hidden="true"
-            >
+            <span className="dash-add">
               <Plus size={14} /> Nueva sesión
-            </button>
+            </span>
           </div>
           <div className="dash-stats">
             <div className="dash-stat">
@@ -184,9 +183,9 @@ export function DashboardPreview({ large = false }: { large?: boolean }) {
                   <b>Clientes recientes</b>
                   <small>Últimos clientes añadidos</small>
                 </div>
-                <a href="#funcionalidades">
+                <span className="dash-action">
                   Ver todos <ArrowUpRight size={12} />
-                </a>
+                </span>
               </div>
               <div className="client-list">
                 {clients.map((client) => (
@@ -212,9 +211,9 @@ export function DashboardPreview({ large = false }: { large?: boolean }) {
                   <b>Próximas sesiones</b>
                   <small>Tu agenda para hoy</small>
                 </div>
-                <a href="#funcionalidades">
+                <span className="dash-action">
                   Ver agenda <ArrowUpRight size={12} />
-                </a>
+                </span>
               </div>
               <div className="session-row">
                 <span className="session-time">

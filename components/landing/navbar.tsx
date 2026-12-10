@@ -1,6 +1,6 @@
 "use client"
 
-import { useState } from "react"
+import { useRef, useState } from "react"
 import { ArrowUpRight, Dumbbell, Menu, X } from "lucide-react"
 
 const links = [
@@ -30,9 +30,18 @@ export function Brand({ light = false }: { light?: boolean }) {
 
 export function Navbar() {
   const [open, setOpen] = useState(false)
+  const menuButtonRef = useRef<HTMLButtonElement>(null)
 
   return (
-    <header className="site-header">
+    <header
+      className="site-header"
+      onKeyDown={(event) => {
+        if (event.key === "Escape" && open) {
+          setOpen(false)
+          menuButtonRef.current?.focus()
+        }
+      }}
+    >
       <nav className="nav-shell" aria-label="Navegación principal">
         <Brand />
         <div className="nav-links">
@@ -47,6 +56,7 @@ export function Navbar() {
         </a>
         <button
           type="button"
+          ref={menuButtonRef}
           className="mobile-menu-button"
           aria-label={open ? "Cerrar menú" : "Abrir menú"}
           aria-expanded={open}
@@ -56,22 +66,25 @@ export function Navbar() {
           {open ? <X size={21} /> : <Menu size={21} />}
         </button>
       </nav>
-      {open && (
-        <div className="mobile-nav" id="mobile-navigation">
-          {links.map(([label, href]) => (
-            <a key={href} href={href} onClick={() => setOpen(false)}>
-              {label}
-            </a>
-          ))}
-          <a
-            href="#contacto"
-            onClick={() => setOpen(false)}
-            className="mobile-nav-cta"
-          >
-            Empezar <ArrowUpRight size={16} />
+      <nav
+        className="mobile-nav"
+        id="mobile-navigation"
+        aria-label="Navegación móvil"
+        hidden={!open}
+      >
+        {links.map(([label, href]) => (
+          <a key={href} href={href} onClick={() => setOpen(false)}>
+            {label}
           </a>
-        </div>
-      )}
+        ))}
+        <a
+          href="#contacto"
+          onClick={() => setOpen(false)}
+          className="mobile-nav-cta"
+        >
+          Empezar <ArrowUpRight size={16} />
+        </a>
+      </nav>
     </header>
   )
 }
